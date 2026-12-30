@@ -1,8 +1,10 @@
 import { useState, memo, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { DollarSign, TrendingDown, AlertCircle } from 'lucide-react';
 import { Card } from './Card';
 import { Button } from './Button';
 import { Tooltip } from './Tooltip';
+import { spring } from '../lib/motion';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const currencies = [
@@ -328,14 +330,20 @@ export function FeeComparison({
           <p className="text-xs text-gray-600 text-center mt-3">{t('fee.convertedUsd')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-slot="fee-platform-settle">
           {[results.onlyfans, results.throne, results.linktree, results.katoa].map((platform) => (
-            <PlatformCard
+            <motion.div
               key={platform.platform}
-              platform={platform}
-              amountInUSD={amountInUSD}
-              formatCurrency={formatCurrency}
-            />
+              layout
+              transition={spring.soft}
+              className="h-full min-w-0"
+            >
+              <PlatformCard
+                platform={platform}
+                amountInUSD={amountInUSD}
+                formatCurrency={formatCurrency}
+              />
+            </motion.div>
           ))}
         </div>
 

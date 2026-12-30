@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { CurrencyProvider } from './contexts/CurrencyContext';
@@ -213,18 +214,20 @@ function AppShell() {
 
 function App() {
   return (
-    <AuthProvider>
-      <LanguageProvider>
-        <CurrencyProvider>
-          <ToastProvider>
-            <BrowserRouter>
-              <ScrollToTop />
-              <AppShell />
-            </BrowserRouter>
-          </ToastProvider>
-        </CurrencyProvider>
-      </LanguageProvider>
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <LanguageProvider>
+          <CurrencyProvider>
+            <ToastProvider>
+              <BrowserRouter>
+                <ScrollToTop />
+                <AppShell />
+              </BrowserRouter>
+            </ToastProvider>
+          </CurrencyProvider>
+        </LanguageProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
 

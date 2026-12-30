@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Bitcoin, Copy, Check, Share2, X } from 'lucide-react';
 import { Button } from './Button';
+import { CopyButton } from './CopyButton';
 import { TipAmountPicker } from './TipAmountPicker';
 import { WalletDeepLinks } from './WalletDeepLinks';
 import { TrustProofStrip } from './TrustProofStrip';
@@ -188,10 +189,14 @@ export function DonateQRModal({
             <WalletDeepLinks paymentUri={paymentUri || address} className="mb-5" />
 
             <div className={`grid gap-3 ${canShare ? 'grid-cols-2' : 'grid-cols-1'}`}>
-              <Button variant="bitcoin" size="lg" onClick={copyAddress} className="w-full gap-2 min-h-[48px]">
-                {copied ? <Check size={18} /> : <Copy size={18} />}
-                {copied ? t('donate.copied') : t('donate.copyAddress')}
-              </Button>
+              <CopyButton
+                value={copyTarget}
+                idleLabel={t('donate.copyAddress')}
+                copiedLabel={t('donate.copied')}
+                variant="bitcoin"
+                className="w-full gap-2 min-h-[48px]"
+                data-slot="copy-address-confirm"
+              />
               {canShare && (
                 <Button variant="secondary" size="lg" onClick={shareAddress} className="w-full gap-2 min-h-[48px]">
                   <Share2 size={18} />
